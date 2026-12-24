@@ -1,0 +1,253 @@
+{
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "string"
+        },
+        "after": {
+            "type": [
+                "integer",
+                "null"
+            ],
+            "exclusiveMinimum": 0
+        },
+        "like": {
+            "default": [],
+            "anyOf": [
+                {
+                    "type": "array",
+                    "maxItems": 3
+                },
+                {
+                    "type": "object",
+                    "maxProperties": 3
+                }
+            ]
+        },
+        "lines": {
+            "type": "array",
+            "default": [],
+            "items": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "pattern": "^[A-Z]{3}$"
+                    },
+                    "count": {
+                        "type": "integer",
+                        "default": 1,
+                        "minimum": 1
+                    }
+                },
+                "required": [
+                    "code"
+                ]
+            },
+            "maxItems": 5
+        },
+        "note": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "maxLength": 5
+        },
+        "discount": {
+            "default": 0,
+            "anyOf": [
+                {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1
+                },
+                {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                }
+            ]
+        },
+        "speed": {
+            "type": "string",
+            "default": "slow",
+            "enum": [
+                "slow",
+                "fast"
+            ]
+        },
+        "at": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "is_gift": {
+            "type": "boolean",
+            "default": false
+        },
+        "place": {
+            "anyOf": [
+                {
+                    "type": "object",
+                    "properties": {
+                        "name": {
+                            "type": "string"
+                        },
+                        "inside": {
+                            "anyOf": [
+                                {
+                                    "type": "object"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ]
+                        },
+                        "room": {
+                            "anyOf": [
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "number": {
+                                            "type": "integer"
+                                        },
+                                        "place": {
+                                            "anyOf": [
+                                                {
+                                                    "type": "object"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "number"
+                                    ]
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ]
+                        }
+                    },
+                    "required": [
+                        "name"
+                    ]
+                },
+                {
+                    "type": "null"
+                }
+            ]
+        },
+        "either": {}
+    },
+    "anyOf": [
+        {
+            "type": "object",
+            "properties": {
+                "at": {
+                    "type": "string",
+                    "format": "date-time"
+                }
+            }
+        },
+        {
+            "type": "object",
+            "properties": {
+                "at": {
+                    "type": "string",
+                    "format": "date"
+                }
+            }
+        }
+    ],
+    "allOf": [
+        {
+            "anyOf": [
+                {
+                    "type": "object",
+                    "properties": {
+                        "either": {
+                            "type": "object",
+                            "properties": {
+                                "code": {
+                                    "type": "string",
+                                    "pattern": "^[A-Z]{3}$"
+                                },
+                                "count": {
+                                    "type": "integer",
+                                    "default": 1,
+                                    "minimum": 1
+                                }
+                            },
+                            "required": [
+                                "code"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "either": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "inside": {
+                                    "anyOf": [
+                                        {
+                                            "type": "object"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ]
+                                },
+                                "room": {
+                                    "anyOf": [
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "number": {
+                                                    "type": "integer"
+                                                },
+                                                "place": {
+                                                    "anyOf": [
+                                                        {
+                                                            "type": "object"
+                                                        },
+                                                        {
+                                                            "type": "null"
+                                                        }
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "number"
+                                            ]
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ]
+                                }
+                            },
+                            "required": [
+                                "name"
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "required": [
+        "id"
+    ],
+    "additionalProperties": false
+}
