@@ -19,7 +19,7 @@
         "eugene-erg/assert": "^1.8",
         "eugene-erg/assert-open-api": "^0.23.6",
         "eugene-erg/open-api": "^2.0",
-        "eugene-erg/sync": "^0.3",
+        "eugene-erg/sync": "^0.3 || ^0.4",
         "eugene-erg/sync-schema": "^0.1"
     },
     "require-dev": {
